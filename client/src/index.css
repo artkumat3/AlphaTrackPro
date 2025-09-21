@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* LFIS AlphaTrack Colors using HSL */
+  --background: hsl(222 84% 5%);
+  --foreground: hsl(210 40% 94%);
+  --card: hsla(0 0% 100% / 0.05);
+  --card-foreground: hsl(210 40% 94%);
+  --popover: hsl(222 84% 5%);
+  --popover-foreground: hsl(210 40% 94%);
+  --primary: hsl(217 91% 42%);
+  --primary-foreground: hsl(210 40% 94%);
+  --secondary: hsl(217 91% 60%);
+  --secondary-foreground: hsl(210 40% 94%);
+  --muted: hsla(0 0% 100% / 0.1);
+  --muted-foreground: hsl(215 20% 65%);
+  --accent: hsl(166 76% 46%);
+  --accent-foreground: hsl(210 40% 94%);
+  --destructive: hsl(0 62% 50%);
+  --destructive-foreground: hsl(210 40% 94%);
+  --border: hsla(0 0% 100% / 0.1);
+  --input: hsla(0 0% 100% / 0.1);
+  --ring: hsl(217 91% 60%);
+  --chart-1: hsl(217 91% 42%);
+  --chart-2: hsl(166 76% 46%);
+  --chart-3: hsl(47 96% 53%);
+  --chart-4: hsl(142 71% 45%);
+  --chart-5: hsl(336 84% 57%);
+  --sidebar: hsl(222 84% 5%);
+  --sidebar-foreground: hsl(210 40% 94%);
+  --sidebar-primary: hsl(217 91% 42%);
+  --sidebar-primary-foreground: hsl(210 40% 94%);
+  --sidebar-accent: hsla(0 0% 100% / 0.1);
+  --sidebar-accent-foreground: hsl(166 76% 46%);
+  --sidebar-border: hsla(0 0% 100% / 0.1);
+  --sidebar-ring: hsl(217 91% 60%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(217 91% 60% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(217 91% 60% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(217 91% 60% / 0.00), 0px 1px 2px -1px hsl(217 91% 60% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(217 91% 60% / 0.00), 0px 1px 2px -1px hsl(217 91% 60% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(217 91% 60% / 0.00), 0px 2px 4px -1px hsl(217 91% 60% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(217 91% 60% / 0.00), 0px 4px 6px -1px hsl(217 91% 60% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(217 91% 60% / 0.00), 0px 8px 10px -1px hsl(217 91% 60% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(217 91% 60% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(222 84% 5%);
+  --foreground: hsl(210 40% 94%);
+  --card: hsla(0 0% 100% / 0.05);
+  --card-foreground: hsl(210 40% 94%);
+  --popover: hsl(222 84% 5%);
+  --popover-foreground: hsl(210 40% 94%);
+  --primary: hsl(217 91% 42%);
+  --primary-foreground: hsl(210 40% 94%);
+  --secondary: hsl(217 91% 60%);
+  --secondary-foreground: hsl(210 40% 94%);
+  --muted: hsla(0 0% 100% / 0.1);
+  --muted-foreground: hsl(215 20% 65%);
+  --accent: hsl(166 76% 46%);
+  --accent-foreground: hsl(210 40% 94%);
+  --destructive: hsl(0 62% 50%);
+  --destructive-foreground: hsl(210 40% 94%);
+  --border: hsla(0 0% 100% / 0.1);
+  --input: hsla(0 0% 100% / 0.1);
+  --ring: hsl(217 91% 60%);
+  --sidebar: hsl(222 84% 5%);
+  --sidebar-foreground: hsl(210 40% 94%);
+  --sidebar-primary: hsl(217 91% 42%);
+  --sidebar-primary-foreground: hsl(210 40% 94%);
+  --sidebar-accent: hsla(0 0% 100% / 0.1);
+  --sidebar-accent-foreground: hsl(166 76% 46%);
+  --sidebar-border: hsla(0 0% 100% / 0.1);
+  --sidebar-ring: hsl(217 91% 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground min-h-screen;
+  }
+}
+
+/* Custom glassmorphism classes */
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: hsla(0 0% 100% / 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px hsla(0 0% 0% / 0.15);
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.glow-effect {
+  box-shadow: 0 0 20px hsla(217 91% 60% / 0.3);
+}
+
+.floating-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.timeline-slot {
+  border: 1px dashed var(--border);
+  min-height: 60px;
+  transition: all 0.3s ease;
+}
+
+.timeline-slot:hover {
+  background: var(--muted);
+  border-color: var(--primary);
+}
+
+.activity-block {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  border-radius: 8px;
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+
+.activity-block:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px hsla(0 0% 0% / 0.3);
+}
+
+.activity-block:active {
+  cursor: grabbing;
+}
