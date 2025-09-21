@@ -7,27 +7,28 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { Clock, BookOpen, Star, Trophy, Target, TrendingUp } from "lucide-react";
+import type { Grade, Activity, Assignment } from "@shared/schema";
 
 export default function StudentDashboard() {
   const { user } = useAuth();
 
-  const { data: grades = [] } = useQuery({
+  const { data: grades = [] } = useQuery<Grade[]>({
     queryKey: ['/api/grades', { studentUserId: user?.userId }],
     enabled: !!user?.userId,
   });
 
-  const { data: assignments = [] } = useQuery({
+  const { data: assignments = [] } = useQuery<Assignment[]>({
     queryKey: ['/api/assignments', { studentUserId: user?.userId }],
     enabled: !!user?.userId,
   });
 
-  const { data: activities = [] } = useQuery({
+  const { data: activities = [] } = useQuery<Activity[]>({
     queryKey: ['/api/activities', { studentUserId: user?.userId, date: new Date().toISOString().split('T')[0] }],
     enabled: !!user?.userId,
   });
 
   // Calculate performance data
-  const subjectPerformance = grades.reduce((acc: any, grade: any) => {
+  const subjectPerformance = grades.reduce((acc: Record<string, { total: number; count: number; grades: Grade[] }>, grade: Grade) => {
     if (!acc[grade.subject]) {
       acc[grade.subject] = { total: 0, count: 0, grades: [] };
     }
@@ -37,14 +38,14 @@ export default function StudentDashboard() {
     return acc;
   }, {});
 
-  const performanceData = Object.entries(subjectPerformance).map(([subject, data]: [string, any]) => ({
+  const performanceData = Object.entries(subjectPerformance).map(([subject, data]) => ({
     label: subject,
     value: Math.round(data.total / data.count),
   }));
 
   const todayStudyHours = activities
-    .filter((activity: any) => activity.category === 'Study')
-    .reduce((total: number, activity: any) => {
+    .filter((activity: Activity) => activity.category === 'Study')
+    .reduce((total: number, activity: Activity) => {
       const start = new Date(`2000-01-01 ${activity.startTime}`);
       const end = new Date(`2000-01-01 ${activity.endTime}`);
       const hours = (end.getTime() - start.getTime()) / (1000 * 60 * 60);
@@ -52,8 +53,8 @@ export default function StudentDashboard() {
     }, 0);
 
   const upcomingAssignments = assignments
-    .filter((assignment: any) => new Date(assignment.dueDate) > new Date())
-    .sort((a: any, b: any) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime())
+    .filter((assignment: Assignment) => new Date(assignment.dueDate) > new Date())
+    .sort((a: Assignment, b: Assignment) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime())
     .slice(0, 3);
 
   const latestGrade = grades.length > 0 ? grades[grades.length - 1] : null;
@@ -228,7 +229,7 @@ export default function StudentDashboard() {
                 Upcoming Assignments
               </h3>
               <div className="space-y-3">
-                {upcomingAssignments.length > 0 ? upcomingAssignments.map((assignment: any) => (
+                {upcomingAssignments.length > 0 ? upcomingAssignments.map((assignment: Assignment) => (
                   <div key={assignment.id} className="flex items-center justify-between p-4 bg-muted rounded-lg">
                     <div>
                       <h4 className="font-medium">{assignment.title}</h4>

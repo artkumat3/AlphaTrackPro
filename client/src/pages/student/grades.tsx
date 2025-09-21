@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowLeft, BarChart3, Trophy, TrendingUp, Award } from "lucide-react";
+import type { Grade } from "@shared/schema";
 
 export default function StudentGrades() {
   const { user } = useAuth();
 
-  const { data: grades = [], isLoading } = useQuery({
+  const { data: grades = [], isLoading } = useQuery<Grade[]>({
     queryKey: ['/api/grades', { studentUserId: user?.userId }],
     enabled: !!user?.userId,
   });
@@ -27,7 +28,7 @@ export default function StudentGrades() {
   }
 
   // Group grades by subject
-  const gradesBySubject = grades.reduce((acc: any, grade: any) => {
+  const gradesBySubject = grades.reduce((acc: Record<string, Grade[]>, grade: Grade) => {
     if (!acc[grade.subject]) {
       acc[grade.subject] = [];
     }
@@ -36,8 +37,8 @@ export default function StudentGrades() {
   }, {});
 
   // Calculate subject averages and performance data
-  const subjectPerformance = Object.entries(gradesBySubject).map(([subject, subjectGrades]: [string, any]) => {
-    const average = subjectGrades.reduce((sum: number, grade: any) => sum + grade.percentage, 0) / subjectGrades.length;
+  const subjectPerformance = Object.entries(gradesBySubject).map(([subject, subjectGrades]: [string, Grade[]]) => {
+    const average = subjectGrades.reduce((sum: number, grade: Grade) => sum + grade.percentage, 0) / subjectGrades.length;
     const latest = subjectGrades[subjectGrades.length - 1];
     
     return {
@@ -57,9 +58,9 @@ export default function StudentGrades() {
 
   // Get grade progression data for line chart
   const progressionData = grades
-    .sort((a: any, b: any) => new Date(a.testDate).getTime() - new Date(b.testDate).getTime())
+    .sort((a: Grade, b: Grade) => new Date(a.testDate).getTime() - new Date(b.testDate).getTime())
     .slice(-6)
-    .map((grade: any) => ({
+    .map((grade: Grade) => ({
       label: new Date(grade.testDate).toLocaleDateString('en-US', { month: 'short' }),
       value: grade.percentage
     }));

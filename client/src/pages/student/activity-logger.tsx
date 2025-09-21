@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { ArrowLeft, Calendar } from "lucide-react";
+import type { Activity } from "@shared/schema";
 
 export default function ActivityLogger() {
   const { user } = useAuth();
@@ -17,7 +18,7 @@ export default function ActivityLogger() {
   const queryClient = useQueryClient();
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
 
-  const { data: activities = [], isLoading } = useQuery({
+  const { data: activities = [], isLoading } = useQuery<Activity[]>({
     queryKey: ['/api/activities', { studentUserId: user?.userId, date: selectedDate }],
     enabled: !!user?.userId,
   });
