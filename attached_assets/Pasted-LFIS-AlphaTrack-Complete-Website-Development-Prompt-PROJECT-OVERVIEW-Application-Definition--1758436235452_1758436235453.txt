@@ -1,0 +1,869 @@
+LFIS AlphaTrack - Complete Website Development Prompt
+🎯 PROJECT OVERVIEW
+Application Definition
+Build a complete web-based academic tracking system called LFIS AlphaTrack for Little Flower International School, Mau. This is a comprehensive platform for Class 10 Alpha students, their parents, and teachers to track academic performance, daily activities, and prepare for board exams.
+
+Core Requirements
+NO USER REGISTRATION - All accounts are pre-created by admin
+Three user roles: Student, Parent, Teacher/Admin
+Board Exam Focus: Countdown to February 15, 2026
+Single Page Application with dynamic routing
+Dark theme with glassmorphism design
+Mobile-responsive design
+Real-time data updates
+🏗️ TECHNICAL ARCHITECTURE
+Technology Stack
+Frontend:
+- HTML5, CSS3, JavaScript (Vanilla)
+- Single Page Application (SPA)
+- LocalStorage for data persistence
+- Chart.js for visualizations
+- No external frameworks required
+
+Design:
+- Glassmorphism UI
+- Dark theme default
+- Responsive design (Mobile-first)
+- Smooth animations and transitions
+Data Storage Structure
+// LocalStorage Keys
+localStorage.setItem('users', JSON.stringify(usersArray));
+localStorage.setItem('activities', JSON.stringify(activitiesArray));
+localStorage.setItem('grades', JSON.stringify(gradesArray));
+localStorage.setItem('assignments', JSON.stringify(assignmentsArray));
+localStorage.setItem('communications', JSON.stringify(messagesArray));
+localStorage.setItem('currentUser', JSON.stringify(userObject));
+🎨 DESIGN SPECIFICATIONS
+Color Palette
+:root {
+    /* Primary Colors */
+    --primary-blue: #1E40AF;
+    --primary-green: #059669;
+    --secondary-blue: #3B82F6;
+    --secondary-green: #10B981;
+    
+    /* Background Colors */
+    --dark-bg: #0F172A;
+    --darker-bg: #020617;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-hover: rgba(255, 255, 255, 0.08);
+    
+    /* Text Colors */
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    
+    /* Status Colors */
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --info: #3B82F6;
+    
+    /* Border & Effects */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --blur-amount: 10px;
+}
+Typography
+/* Font Family */
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+/* Font Sizes */
+--text-xs: 0.75rem;    /* 12px */
+--text-sm: 0.875rem;   /* 14px */
+--text-base: 1rem;     /* 16px */
+--text-lg: 1.125rem;   /* 18px */
+--text-xl: 1.25rem;    /* 20px */
+--text-2xl: 1.5rem;    /* 24px */
+--text-3xl: 1.875rem;  /* 30px */
+--text-4xl: 2.25rem;   /* 36px */
+Glassmorphism Card Style
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+📱 PAGE STRUCTURE & ROUTES
+1. Landing Page (/)
+Components:
+├── Animated Hero Section
+│   ├── LFIS Logo (animated)
+│   ├── App Title: "LFIS AlphaTrack"
+│   ├── Tagline: "Smart Academic Tracking for Class 10 Alpha"
+│   └── Login Button (glowing effect)
+│
+├── Features Showcase (3 columns)
+│   ├── For Students
+│   │   ├── Icon: 📚
+│   │   ├── Title: "Track Your Progress"
+│   │   └── Features list (5 items)
+│   │
+│   ├── For Parents
+│   │   ├── Icon: 👨‍👩‍👧‍👦
+│   │   ├── Title: "Monitor Performance"
+│   │   └── Features list (5 items)
+│   │
+│   └── For Teachers
+│       ├── Icon: 👨‍🏫
+│       ├── Title: "Manage Class"
+│       └── Features list (5 items)
+│
+└── Footer
+    ├── School Info
+    ├── Contact Details
+    └── Copyright Notice
+2. Login Page (/login)
+Components:
+├── Login Card (centered, glassmorphism)
+│   ├── Logo & Title
+│   ├── User ID Input
+│   │   └── Placeholder: "Enter your ID (e.g., LFIS2024001)"
+│   ├── Password Input
+│   │   └── Default passwords shown as hint
+│   ├── Login Button (gradient animation)
+│   └── Forgot Password Link
+│
+└── Background Animation
+    └── Floating geometric shapes
+👨‍💼 ADMIN/TEACHER SECTION
+3. Admin Dashboard (/admin/dashboard)
+Layout:
+├── Top Navigation Bar
+│   ├── Logo & School Name
+│   ├── User Info (Name, Role)
+│   ├── Notifications Bell
+│   └── Logout Button
+│
+├── Side Navigation Menu
+│   ├── Dashboard
+│   ├── User Management
+│   ├── Grade Management
+│   ├── Assignments
+│   ├── Analytics
+│   ├── Communications
+│   └── Settings
+│
+└── Main Content Area
+    ├── Welcome Card
+    │   └── "Welcome, [Teacher Name]"
+    │
+    ├── Quick Stats (4 cards)
+    │   ├── Total Students: 45
+    │   ├── Average Performance: 78%
+    │   ├── Pending Assignments: 12
+    │   └── Parent Messages: 5
+    │
+    ├── Recent Activities Timeline
+    │
+    └── Class Performance Chart
+4. User Management (/admin/users)
+Features:
+├── Tab Navigation
+│   ├── Students
+│   ├── Parents
+│   └── Teachers
+│
+├── Students Tab
+│   ├── Add Student Button (opens modal)
+│   ├── Bulk Import Button
+│   ├── Students Table
+│   │   ├── Columns: ID, Name, Roll No, Parent ID, Status, Actions
+│   │   ├── Search Bar
+│   │   ├── Filter Dropdown
+│   │   └── Pagination
+│   │
+│   └── Add Student Modal
+│       ├── Student Name Input
+│       ├── Roll Number Input
+│       ├── Date of Birth Picker
+│       ├── Parent Name Input
+│       ├── Parent Email Input
+│       ├── Auto-generated IDs Display
+│       │   ├── Student ID: LFIS2024XXX
+│       │   ├── Parent ID: PAR2024XXX
+│       │   ├── Default Passwords shown
+│       └── Create Button
+│
+└── Bulk Import Modal
+    ├── Download Template Button
+    ├── File Upload Area (drag & drop)
+    ├── Preview Table
+    └── Import Button
+5. Grade Management (/admin/grades)
+Components:
+├── Create Test Section
+│   ├── Test Details Form
+│   │   ├── Test Name
+│   │   ├── Subject Dropdown
+│   │   ├── Test Type (Unit/Monthly/Mock)
+│   │   ├── Maximum Marks
+│   │   ├── Test Date Picker
+│   │   └── Instructions Textarea
+│   │
+│   └── Create Test Button
+│
+├── Grade Entry Section
+│   ├── Select Test Dropdown
+│   ├── Entry Mode Toggle (Batch/Individual)
+│   │
+│   ├── Batch Entry Mode
+│   │   └── Table with all students
+│   │       ├── Student Name (read-only)
+│   │       ├── Marks Input
+│   │       ├── Comments Input
+│   │       └── Auto-calculated percentage
+│   │
+│   └── Individual Entry Mode
+│       ├── Select Student Dropdown
+│       ├── Marks Input
+│       ├── Detailed Feedback Textarea
+│       └── Save & Next Button
+│
+└── Grade History
+    ├── Filter by Subject
+    ├── Filter by Test Type
+    └── Grades Table with Edit/Delete options
+6. Assignment Management (/admin/assignments)
+Sections:
+├── Create Assignment
+│   ├── Assignment Form
+│   │   ├── Title
+│   │   ├── Subject Dropdown
+│   │   ├── Description (rich text editor)
+│   │   ├── Due Date & Time
+│   │   ├── Priority Level
+│   │   ├── Maximum Marks
+│   │   ├── File Attachments
+│   │   └── Student Selection (All/Specific)
+│   │
+│   └── Assign Button
+│
+├── Active Assignments
+│   ├── Assignment Cards Grid
+│   │   ├── Title & Subject
+│   │   ├── Due Date Countdown
+│   │   ├── Submission Progress Bar
+│   │   ├── View Submissions Link
+│   │   └── Edit/Delete Actions
+│   │
+│   └── Submission Modal
+│       ├── Student Name
+│       ├── Submission Time
+│       ├── Submitted Files
+│       ├── Grade Input
+│       └── Feedback Input
+│
+└── Assignment Analytics
+    ├── Completion Rate Chart
+    ├── Average Scores by Subject
+    └── Late Submission Trends
+7. Analytics Dashboard (/admin/analytics)
+Visualizations:
+├── Class Overview
+│   ├── Average Performance Gauge
+│   ├── Board Exam Readiness Meter
+│   └── Risk Students Alert List
+│
+├── Subject Performance
+│   ├── Bar Chart (all subjects)
+│   ├── Trend Lines (6 months)
+│   └── Comparison with Previous Batch
+│
+├── Individual Analytics
+│   ├── Student Search/Select
+│   ├── Performance Timeline
+│   ├── Predicted Board Score
+│   ├── Strengths & Weaknesses
+│   └── AI Recommendations
+│
+└── Study Pattern Analysis
+    ├── Peak Study Hours Heatmap
+    ├── Activity Distribution Pie Chart
+    └── Correlation Analysis (study time vs grades)
+8. Communications (/admin/communications)
+Features:
+├── Message Center
+│   ├── Inbox (parent messages)
+│   ├── Sent Messages
+│   ├── Compose New Message
+│   │   ├── Select Recipients
+│   │   ├── Subject Line
+│   │   ├── Message Body
+│   │   └── Attachments
+│   │
+│   └── Broadcast Option
+│
+├── Announcements
+│   ├── Create Announcement
+│   ├── Schedule Publication
+│   └── View History
+│
+└── Meeting Scheduler
+    ├── Calendar View
+    ├── Schedule Meeting Form
+    └── Meeting History
+👨‍🎓 STUDENT SECTION
+9. Student Dashboard (/student/dashboard)
+Layout:
+├── Header
+│   ├── Welcome Message: "Hello, [Student Name]!"
+│   ├── Class: "10 Alpha"
+│   ├── Roll No: "15"
+│   └── Logout
+│
+├── Board Exam Countdown Widget
+│   ├── Large Countdown Timer
+│   ├── Days : Hours : Minutes : Seconds
+│   ├── "Board Exams on February 15, 2026"
+│   └── Subject Readiness Bars (6 subjects)
+│
+├── Today's Summary (3 cards)
+│   ├── Study Hours: 4.5 hrs
+│   ├── Assignments Due: 3
+│   └── Latest Grade: 85% Math
+│
+├── Class Leaderboard
+│   ├── Top 5 Students Table
+│   ├── Your Rank: #7
+│   └── Points Breakdown
+│
+├── AI Study Insights Box
+│   ├── Daily Tip
+│   ├── Performance Prediction
+│   └── Focus Area Suggestion
+│
+└── Quick Actions
+    ├── Log Activity Button
+    ├── View Grades Button
+    └── Assignments Button
+10. Activity Logger (/student/activities)
+Components:
+├── Date Selector (Today by default)
+│
+├── 24-Hour Timeline
+│   ├── Time slots (00:00 - 23:59)
+│   ├── Drag to create activity block
+│   ├── Click to edit existing block
+│   └── Visual activity colors
+│
+├── Add Activity Modal
+│   ├── Time Selection
+│   │   ├── Start Time
+│   │   └── End Time
+│   │
+│   ├── Category Dropdown
+│   │   ├── Study (with subject selection)
+│   │   ├── Assignment Work
+│   │   ├── Reading
+│   │   ├── Entertainment
+│   │   ├── Physical Activity
+│   │   ├── Life Skills
+│   │   └── Distractions
+│   │
+│   ├── Quality Rating (1-5 stars)
+│   ├── Mood Selection (emojis)
+│   ├── Notes/Description
+│   └── Save Button
+│
+├── Daily Statistics Panel
+│   ├── Total Study Time
+│   ├── Subject Distribution Pie Chart
+│   ├── Productivity Score
+│   └── Mood Trend
+│
+└── Activity History
+    ├── Past 7 Days Summary
+    └── Export to PDF Button
+11. My Grades (/student/grades)
+Display Sections:
+├── Overall Performance Card
+│   ├── Current Average: 78.5%
+│   ├── Class Rank: 7/45
+│   ├── Improvement: +5.2%
+│   └── Best Subject: Physics
+│
+├── Subject Cards Grid (6 subjects)
+│   Each card contains:
+│   ├── Subject Name & Icon
+│   ├── Current Grade
+│   ├── Trend Arrow
+│   ├── Last Test Score
+│   └── View Details Link
+│
+├── Recent Tests Table
+│   ├── Test Name
+│   ├── Subject
+│   ├── Date
+│   ├── Marks (45/50)
+│   ├── Percentage
+│   └── Teacher Comments
+│
+└── Performance Chart
+    ├── Line Graph (6 months trend)
+    ├── Subject Filter
+    └── Download Report Button
+12. Assignments (/student/assignments)
+Sections:
+├── Assignment Filters
+│   ├── Status (All/Pending/Submitted/Graded)
+│   ├── Subject Filter
+│   └── Sort By (Due Date/Priority)
+│
+├── Pending Assignments
+│   Assignment Cards with:
+│   ├── Title & Subject Badge
+│   ├── Due Date & Countdown
+│   ├── Priority Indicator
+│   ├── Description Preview
+│   ├── Attachments Count
+│   ├── Start Assignment Button
+│   └── Time Estimate
+│
+├── In Progress
+│   ├── Progress Bar
+│   ├── Time Spent
+│   ├── Save Draft Button
+│   └── Submit Button
+│
+├── Submission Interface
+│   ├── Text Editor
+│   ├── File Upload Area
+│   ├── Preview Section
+│   └── Final Submit Button
+│
+└── Graded Assignments
+    ├── Score Display
+    ├── Teacher Feedback
+    └── View Details
+👪 PARENT SECTION
+13. Parent Dashboard (/parent/dashboard)
+Layout:
+├── Header
+│   ├── Welcome: "Hello, [Parent Name]"
+│   ├── Child: "[Student Name] - Class 10 Alpha"
+│   └── Quick Actions Menu
+│
+├── Child's Academic Overview
+│   ├── Current Performance Card
+│   │   ├── Overall Average: 78.5%
+│   │   ├── Class Rank: 7/45
+│   │   ├── Attendance: 95%
+│   │   └── Board Readiness: 72%
+│   │
+│   ├── Subject Performance Grid
+│   │   └── 6 Subject Cards with grades
+│   │
+│   └── Recent Test Results
+│       └── Last 5 tests with scores
+│
+├── Activity Insights
+│   ├── Today's Activities Timeline
+│   ├── Study Hours Chart (weekly)
+│   ├── Screen Time Analysis
+│   └── Physical Activity Tracker
+│
+├── Assignments Status
+│   ├── Pending: 3
+│   ├── Submitted: 5
+│   ├── Overdue: 1
+│   └── View All Button
+│
+├── AI Insights Panel
+│   ├── Performance Prediction
+│   ├── Areas of Concern
+│   ├── Recommended Actions
+│   └── Monthly Progress Summary
+│
+└── Communication Section
+    ├── Recent Messages from Teachers
+    ├── Upcoming Meetings
+    └── Send Message Button
+14. Detailed Reports (/parent/reports)
+Report Types:
+├── Academic Report
+│   ├── Monthly Performance
+│   ├── Subject-wise Analysis
+│   ├── Test History
+│   └── Download PDF
+│
+├── Activity Report
+│   ├── Study Pattern Analysis
+│   ├── Time Distribution
+│   ├── Productivity Trends
+│   └── Recommendations
+│
+└── Progress Report
+    ├── Improvement Areas
+    ├── Achievement Badges
+    ├── Teacher Comments
+    └── Action Plan
+🤖 AI ENGINE SPECIFICATIONS
+Data Analysis Functions
+// Performance Prediction Algorithm
+function predictBoardExamScore(studentID) {
+    // Factors:
+    // - Current grades (40% weight)
+    // - Study consistency (25% weight)
+    // - Assignment completion (20% weight)
+    // - Improvement trend (15% weight)
+    
+    return {
+        overallPrediction: 82,
+        subjectWise: {
+            physics: 85,
+            chemistry: 78,
+            mathematics: 88,
+            biology: 80,
+            english: 82,
+            hindi: 79
+        },
+        confidence: 75,
+        recommendations: [...]
+    };
+}
+
+// Study Pattern Analysis
+function analyzeStudyPatterns(studentID) {
+    return {
+        optimalStudyTime: "7:00 PM - 9:00 PM",
+        averageDailyHours: 4.5,
+        mostProductiveSubject: "Mathematics",
+        distractionPatterns: [...],
+        focusQuality: 72
+    };
+}
+
+// Risk Assessment
+function assessRisk(studentID) {
+    return {
+        riskLevel: "medium", // low/medium/high/critical
+        factors: [
+            "Declining math scores",
+            "Irregular study patterns",
+            "Missing assignments"
+        ],
+        interventions: [
+            "Schedule extra math tutoring",
+            "Create structured study plan",
+            "Parent-teacher meeting recommended"
+        ]
+    };
+}
+Insight Generation Examples
+// For Students
+const studentInsights = [
+    "Your concentration is highest between 7-9 PM. Schedule difficult topics then.",
+    "You learn Physics 30% faster after physical activity.",
+    "Break Math study into 45-minute sessions for better retention.",
+    "Your Chemistry needs 2 extra hours weekly to reach target score.",
+    "You're in top 20% for consistency - keep it up!"
+];
+
+// For Parents
+const parentInsights = [
+    "Your child's Math performance improved 15% this month.",
+    "Screen time is affecting study quality after 9 PM.",
+    "Best performance seen when homework is done before dinner.",
+    "Child needs emotional support - stress levels are high this week.",
+    "Recommend 30-minute break after every 90-minute study session."
+];
+
+// For Teachers
+const teacherInsights = [
+    "5 students at risk of failing Physics - intervention needed.",
+    "Class performs 25% better with visual learning materials.",
+    "Assignment completion rate drops 40% when due dates are on Monday.",
+    "Students who submit early score 20% higher on average.",
+    "Optimal class engagement time: 10 AM - 12 PM."
+];
+🔐 AUTHENTICATION & SECURITY
+Login Flow
+function loginUser(userID, password) {
+    // Step 1: Validate ID format
+    const role = detectRole(userID);
+    // LFIS2024XXX = Student
+    // PAR2024XXX = Parent
+    // TEA2024XXX = Teacher
+    
+    // Step 2: Check credentials
+    const user = findUser(userID, password);
+    
+    // Step 3: Create session
+    if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        localStorage.setItem('sessionToken', generateToken());
+        
+        // Step 4: Redirect based on role
+        redirectToRoleDashboard(role);
+    }
+}
+
+// Role Detection
+function detectRole(userID) {
+    if (userID.startsWith('LFIS')) return 'student';
+    if (userID.startsWith('PAR')) return 'parent';
+    if (userID.startsWith('TEA')) return 'teacher';
+    return null;
+}
+Session Management
+// Check session on each page load
+function checkSession() {
+    const token = localStorage.getItem('sessionToken');
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    
+    if (!token || !user) {
+        window.location.href = '/login';
+        return false;
+    }
+    
+    // Check role-based access
+    const currentPath = window.location.pathname;
+    if (!hasAccess(user.role, currentPath)) {
+        window.location.href = `/${user.role}/dashboard`;
+    }
+    
+    return true;
+}
+
+// Auto-logout after 30 minutes of inactivity
+let inactivityTimer;
+function resetInactivityTimer() {
+    clearTimeout(inactivityTimer);
+    inactivityTimer = setTimeout(logout, 30 * 60 * 1000);
+}
+📊 INITIAL DATA SETUP
+Default Admin Account
+const defaultAdmin = {
+    userID: "TEA2024001",
+    password: hashPassword("admin123"),
+    role: "teacher",
+    name: "Admin Teacher",
+    permissions: ["all"],
+    isAdmin: true
+};
+Sample Student Data
+const sampleStudents = [
+    {
+        userID: "LFIS2024001",
+        password: hashPassword("stud1234"),
+        role: "student",
+        name: "Rahul Kumar",
+        rollNumber: 1,
+        class: "10 Alpha",
+        parentID: "PAR2024001"
+    },
+    {
+        userID: "LFIS2024002",
+        password: hashPassword("stud1234"),
+        role: "student",
+        name: "Priya Sharma",
+        rollNumber: 2,
+        class: "10 Alpha",
+        parentID: "PAR2024002"
+    }
+    // ... more students
+];
+Sample Grade Data
+const sampleGrades = [
+    {
+        gradeID: "GRD001",
+        studentID: "LFIS2024001",
+        testID: "TEST2024001",
+        testName: "Physics Unit Test - Light",
+        subject: "Physics",
+        testType: "Unit Test",
+        marksObtained: 42,
+        maxMarks: 50,
+        percentage: 84,
+        grade: "A",
+        teacherID: "TEA2024001",
+        comments: "Good understanding of concepts",
+        testDate: "2024-12-01"
+    }
+    // ... more grades
+];
+🚀 IMPLEMENTATION CHECKLIST
+Phase 1: Foundation (Week 1)
+[ ] Create HTML structure
+[ ] Implement CSS with glassmorphism design
+[ ] Set up routing system
+[ ] Create login page
+[ ] Implement authentication logic
+[ ] Set up localStorage structure
+[ ] Create role-based redirects
+Phase 2: Admin Features (Week 2)
+[ ] Build admin dashboard
+[ ] Create user management system
+[ ] Implement bulk user creation
+[ ] Build grade management
+[ ] Create test creation form
+[ ] Implement grade entry system
+[ ] Add grade validation
+Phase 3: Student Features (Week 3)
+[ ] Create student dashboard
+[ ] Build activity logger
+[ ] Implement 24-hour timeline
+[ ] Create grades view
+[ ] Build assignments page
+[ ] Add submission system
+[ ] Implement progress tracking
+Phase 4: Parent & Analytics (Week 4)
+[ ] Build parent dashboard
+[ ] Create activity insights
+[ ] Implement AI engine
+[ ] Add predictive analytics
+[ ] Create insight generation
+[ ] Build communication system
+[ ] Add report generation
+Phase 5: Polish & Testing (Week 5)
+[ ] Add animations and transitions
+[ ] Implement responsive design
+[ ] Add loading states
+[ ] Create error handling
+[ ] Test all user flows
+[ ] Add data validation
+[ ] Performance optimization
+📱 RESPONSIVE BREAKPOINTS
+/* Mobile First Approach */
+
+/* Mobile: 320px - 639px */
+@media (max-width: 639px) {
+    .container { padding: 1rem; }
+    .grid { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .mobile-menu { display: block; }
+}
+
+/* Tablet: 640px - 1023px */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .container { padding: 1.5rem; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .sidebar { width: 200px; }
+}
+
+/* Desktop: 1024px - 1279px */
+@media (min-width: 1024px) {
+    .container { padding: 2rem; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .sidebar { width: 250px; }
+}
+
+/* Large Desktop: 1280px+ */
+@media (min-width: 1280px) {
+    .container { max-width: 1280px; margin: 0 auto; }
+    .grid { grid-template-columns: repeat(4, 1fr); }
+}
+⚡ PERFORMANCE REQUIREMENTS
+Loading Performance
+First Contentful Paint: < 1.5s
+Time to Interactive: < 3.5s
+Largest Contentful Paint: < 2.5s
+Cumulative Layout Shift: < 0.1
+Runtime Performance
+60 FPS for animations
+Debounced search inputs (300ms)
+Lazy loading for images
+Virtual scrolling for large lists
+Cached API responses
+Optimization Techniques
+// Debounce function for search
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Lazy loading implementation
+const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            imageObserver.unobserve(img);
+        }
+    });
+});
+🎯 KEY FEATURES TO REMEMBER
+NO Registration Page - Only login exists
+
+Admin Creates All Accounts - No self-signup
+
+Default Passwords:
+
+Students: stud1234
+Parents: pare1234
+Teachers: Set by admin
+Board Exam Date: February 15, 2026 (hardcoded)
+
+Class Specific: Only for Class 10 Alpha
+
+Auto-Generated IDs:
+
+Student: LFIS2024XXX
+Parent: PAR2024XXX
+Teacher: TEA2024XXX
+Role Detection: Automatic from ID format
+
+Parent Access: Only their child's data
+
+Grade Entry: Only by teachers
+
+Real-time Updates: Auto-refresh dashboards
+
+🎨 SPECIAL EFFECTS & ANIMATIONS
+Login Page Effects
+/* Glowing login button */
+@keyframes glow {
+    0% { box-shadow: 0 0 5px var(--primary-blue); }
+    50% { box-shadow: 0 0 20px var(--primary-blue), 0 0 30px var(--primary-blue); }
+    100% { box-shadow: 0 0 5px var(--primary-blue); }
+}
+
+.login-btn {
+    animation: glow 2s ease-in-out infinite;
+}
+Dashboard Animations
+/* Card entrance animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: slideUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+Board Exam Countdown
+/* Pulsing countdown */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.countdown {
+39 minutes ago
